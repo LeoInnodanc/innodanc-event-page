@@ -60,7 +60,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media (max-width:720px){ section{padding:72px 0;} }
 
   .eyebrow{display:block;font-size:12px;letter-spacing:.32em;color:var(--clay);font-weight:500;margin-bottom:18px;}
-  .sec-title{font-size:clamp(26px,3.4vw,36px);letter-spacing:.08em;text-wrap:balance;word-break:keep-all;}
+  .sec-title{font-size:clamp(26px,3.4vw,36px);letter-spacing:.08em;overflow-wrap:anywhere;}
+  /* 標題以逗號分段：每段不拆開，段與段之間可換行（Safari 對中文 keep-all 不會斷行，會撐破手機版面） */
+  .sec-title .ph{display:inline-block;}
+  .sec-lede{text-wrap:pretty;}
   .sec-lede{color:var(--ink-soft);font-size:15.5px;max-width:560px;margin-top:16px;}
   .center{text-align:center;}
   .center .sec-lede{margin-left:auto;margin-right:auto;}
@@ -271,7 +274,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="wrap">
       <div class="center reveal">
         <span class="eyebrow">WHY AT HOME</span>
-        <h2 class="sec-title">想運動的那天，不該被天氣和路程打斷</h2>
+        <h2 class="sec-title"><span class="ph">想運動的那天，</span><span class="ph">不該被天氣和路程打斷</span></h2>
         <p class="sec-lede">讓瑜伽課自己走進你家，運動這件事才比較容易持續下去。</p>
       </div>
       <div class="frees">
@@ -320,7 +323,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="wrap">
       <div class="center reveal">
         <span class="eyebrow">COURSES</span>
-        <h2 class="sec-title">不只瑜伽，六種課程都能到府</h2>
+        <h2 class="sec-title"><span class="ph">不只瑜伽，</span><span class="ph">六種課程都能到府</span></h2>
         <p class="sec-lede">想換個方式動一動，同一位窗口幫你安排。</p>
       </div>
       <div class="courses-grid">
@@ -357,7 +360,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="wrap">
       <div class="center reveal">
         <span class="eyebrow">HOW IT WORKS</span>
-        <h2 class="sec-title">三個步驟，把瑜伽課約到家裡</h2>
+        <h2 class="sec-title"><span class="ph">三個步驟，</span><span class="ph">把瑜伽課約到家裡</span></h2>
       </div>
       <div class="steps">
         <div class="step reveal"><span class="num">STEP 01</span><h3>加入官方 LINE</h3><p>不用填表，直接在 LINE 上跟我們說你想上的課。</p></div>
@@ -372,7 +375,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="wrap">
       <div class="center reveal">
         <span class="eyebrow">PEACE OF MIND</span>
-        <h2 class="sec-title">讓老師進到家裡，我們先把關</h2>
+        <h2 class="sec-title"><span class="ph">讓老師進到家裡，</span><span class="ph">我們先把關</span></h2>
       </div>
       <div class="safe-grid">
         <div class="safe-item reveal"><h3>嚴選師資透明</h3><p>每位老師皆通過身份與證照審核，並預先提供簡歷，確認後才排課。</p></div>
