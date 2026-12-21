@@ -384,6 +384,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .reveal.in{opacity:1;transform:none;}
   @media (prefers-reduced-motion:reduce){ .reveal{opacity:1;transform:none;transition:none;} html{scroll-behavior:auto;} }
 </style>
+<script>
+  // 新圖還沒放進 /images/home/ 前，先用落地頁現有的圖（必須放在 <head>，圖片 404 時才來得及接手）
+  function imgFallback(img){
+    var fb = img.getAttribute('data-fallback');
+    if(fb && img.src.indexOf(fb) === -1){ img.removeAttribute('data-fallback'); img.src = fb; }
+    else { img.style.display = 'none'; }
+  }
+</script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -760,12 +768,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <script>
-  // 新圖還沒放進 /images/home/ 前，先用落地頁現有的圖
-  function imgFallback(img){
-    var fb = img.getAttribute('data-fallback');
-    if(fb && img.src.indexOf(fb) === -1){ img.src = fb; img.removeAttribute('data-fallback'); }
-    else { img.style.display = 'none'; }
-  }
+  // 補救：載入完成後，仍是破圖且還有 data-fallback 的圖片，換成暫代圖
+  window.addEventListener('load', function(){
+    document.querySelectorAll('img[data-fallback]').forEach(function(img){
+      if(img.complete && img.naturalWidth === 0){ imgFallback(img); }
+    });
+  });
 
   // 追蹤：LINE 連結維持原本網址（GTM 原有的 generate_lead 觸發不受影響）
   // 另外推兩個新事件，GTM 要另外設定才會進 GA4：
