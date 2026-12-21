@@ -179,38 +179,37 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* HERO：左＝標語＋LINE＋信任列；右＝三大課程輪播 */
   .hero{position:relative;padding:36px 0 56px;background:linear-gradient(120deg,#F1EAE3 0%,#E9DFD6 60%,#E2D5C9 100%);overflow:hidden;}
   .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:stretch;}
-  /* 左欄：信任列貼齊底部、與右欄箭頭列切齊；標語區在上方剩餘高度置中 */
-  .hero-left{display:flex;flex-direction:column;}
-  .hero-main{margin:auto 0;padding:12px 0 24px;}
+  /* 左欄：頂部對齊拱門圖頂、信任清單底部對齊右欄按鈕列；多出的高度平均分到各區塊之間 */
+  .hero-left{display:flex;flex-direction:column;justify-content:space-between;gap:28px;}
   .hero-kicker{display:block;font-size:14px;letter-spacing:.24em;color:var(--clay);font-weight:500;}
-  .hero h1{font-size:clamp(44px,5.2vw,74px);letter-spacing:.12em;color:var(--clay);line-height:1.2;margin:14px 0 22px -.04em;white-space:nowrap;}
+  .hero h1{font-size:clamp(44px,5.2vw,74px);letter-spacing:.12em;color:var(--clay);line-height:1.2;margin:14px 0 0 -.04em;white-space:nowrap;}
   .hero-free{display:flex;gap:24px;font-family:var(--serif);font-size:clamp(16px,1.6vw,19px);letter-spacing:.24em;color:var(--ink);}
-  .hero-sub{font-size:15px;color:var(--ink-soft);margin-top:14px;max-width:460px;}
-  .hero-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:30px;}
-  .hero-ctas .text-link{font-size:14px;}
-  .hero-trust{display:grid;grid-template-columns:repeat(3,1fr);margin-top:auto;border-top:1px solid var(--line);max-width:500px;}
-  .hero-trust .item{padding:18px 8px 2px;text-align:left;}
-  .hero-trust .item + .item{border-left:1px solid var(--line);padding-left:18px;}
-  .hero-trust strong{display:block;font-family:var(--serif);font-weight:500;font-size:19px;color:var(--clay);letter-spacing:.06em;}
-  .hero-trust small{display:block;font-size:12px;color:var(--ink-soft);letter-spacing:.06em;margin-top:2px;}
-  .hero-trust a small{text-decoration:underline;text-underline-offset:3px;}
+  .hero-sub{font-size:15px;color:var(--ink-soft);margin-top:12px;max-width:460px;}
+  .hero-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;}
+  .hg-cta .btn-note{margin-top:12px;}
+  /* 直式信任清單：數字｜說明 */
+  .hero-trust{list-style:none;margin:0;padding:0;max-width:420px;border-top:1px solid var(--line);}
+  .hero-trust li{border-bottom:1px solid var(--line);}
+  .hero-trust li, .hero-trust li > a{display:grid;grid-template-columns:118px 1fr;align-items:baseline;}
+  .hero-trust li > a{grid-column:1 / -1;}
+  .hero-trust strong{font-family:var(--serif);font-weight:500;font-size:19px;color:var(--clay);letter-spacing:.06em;padding:11px 0 11px 2px;}
+  .hero-trust span{font-size:13.5px;color:var(--ink-soft);letter-spacing:.06em;padding-left:18px;border-left:1px solid var(--line);}
+  .hero-trust a span{text-decoration:underline;text-underline-offset:3px;}
+  .hero-trust a:hover span{color:var(--clay-deep);}
   .hero-right{min-width:0;}
   @media (max-width:900px){
     .hero{padding:32px 0 48px;}
     .hero-grid{display:block;}
-    .hero-main{padding:0;}
-    .hero h1{font-size:12vw;letter-spacing:.08em;margin:10px 0 14px;}
+    .hero-left{gap:20px;}
+    .hero h1{font-size:12vw;letter-spacing:.08em;margin:10px 0 0;}
     .hero-kicker{font-size:12px;letter-spacing:.16em;}
     .hero-free{gap:16px;font-size:14.5px;letter-spacing:.16em;}
     .hero-sub{font-size:14px;margin-top:10px;}
-    .hero-ctas{margin-top:20px;}
-    .hero-right{margin-top:36px;}
-    .hero-trust{margin-top:36px;max-width:none;}
-    .hero-trust .item{padding-bottom:0;}
-    .hero-trust .item{text-align:center;padding:14px 4px 0;}
-    .hero-trust .item + .item{padding-left:4px;}
-    .hero-trust strong{font-size:15.5px;}
-    .hero-trust small{font-size:11px;}
+    .hero-right{margin-top:40px;}
+    .hero-trust{max-width:none;margin-top:4px;}
+    .hero-trust li, .hero-trust li > a{grid-template-columns:96px 1fr;}
+    .hero-trust strong{font-size:16.5px;padding:9px 0 9px 2px;}
+    .hero-trust span{font-size:12.5px;padding-left:14px;}
   }
   @media (max-width:420px){ .hero-ctas .btn{width:100%;} }
 
@@ -229,19 +228,29 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .sweep-stage .arch.pos-c{z-index:3;opacity:1;filter:none;}
   .sweep-stage .arch.pos-l,.sweep-stage .arch.pos-r{z-index:2;opacity:.5;filter:saturate(.8);cursor:pointer;}
   .sweep-bodies{display:grid;}
-  .sweep-bodies .body{grid-area:1/1;max-width:calc(var(--sw) + 40px);margin:0 auto;width:100%;padding:24px 4px 0;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease,visibility 0s .4s;}
+  .sweep-bodies .body{grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start;max-width:calc(var(--sw) + 40px);margin:0 auto;width:100%;padding:24px 4px 0;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease,visibility 0s .4s;}
   .sweep-bodies .body.is-active{opacity:1;visibility:visible;transform:none;transition:opacity .4s ease .1s,transform .4s ease .1s,visibility 0s;}
   .sweep .tag{font-size:12px;letter-spacing:.3em;color:var(--clay);font-weight:500;}
   .sweep h3{font-size:clamp(24px,2.6vw,30px);letter-spacing:.1em;margin:6px 0 4px;font-weight:500;}
   .sweep .line{font-family:var(--serif);font-size:17px;color:var(--clay);letter-spacing:.1em;}
   .sweep .desc{color:var(--ink-soft);font-size:14px;margin-top:10px;line-height:1.75;}
-  .sweep .body .btn{margin-top:20px;padding:13px 24px;font-size:14px;}
+  .sweep .body .btn{margin-top:auto;padding:13px 24px;font-size:14px;}
+  .sweep .body .desc{margin-bottom:20px;}
   /* 桌機：首屏左右兩顆按鈕並排時，課程按鈕改外框樣式，主按鈕（LINE）維持實心；手機上下排列維持實心 */
   @media (min-width:901px){
     .sweep .body .btn{background:transparent;color:var(--clay-deep);border:1px solid var(--clay);}
     .sweep .body .btn:hover{background:var(--clay-deep);color:#fff;border-color:var(--clay-deep);}
   }
   .sweep-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:22px;}
+  /* 桌機：箭頭與圓點移到課程按鈕同一列的右側 */
+  @media (min-width:901px){
+    /* 文字欄與拱門圖左緣對齊、往右延伸到欄位邊緣，讓按鈕列右側放得下箭頭；說明文字寬度維持與圖同寬 */
+    .sweep-bodies .body{margin-left:calc(50% - (var(--sw) + 40px) / 2);margin-right:0;max-width:none;width:auto;}
+    .sweep .body .line,.sweep .body .desc,.sweep .body h3{max-width:calc(var(--sw) + 40px);}
+    .sweep-nav{position:absolute;bottom:4px;right:0;margin:0;gap:10px;}
+    .sweep-dots{gap:8px;}
+    .sweep-arrow{width:38px;height:38px;font-size:15px;}
+  }
   .sweep-dots{display:flex;gap:12px;}
   .sweep-dots button{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink-soft);background:transparent;padding:0;cursor:pointer;transition:all .25s ease;}
   .sweep-dots button[aria-current="true"]{background:var(--clay);border-color:var(--clay);}
@@ -412,25 +421,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <main id="top">
 
-  <!-- HERO：一個承諾＋三個入口卡。點卡片進該運動的落地頁（/home-yoga、/home-pilates、/home-resistance）
+  <!-- HERO：左＝標語＋LINE＋直式信任清單；右＝三大課程輪播（連到 /home-yoga、/home-pilates、/home-resistance）
        新圖未放入前，會先顯示落地頁現有的圖（data-fallback），不會破圖 -->
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-left">
-        <div class="hero-main">
-        <span class="hero-kicker">老師按鈴，客廳就是你的私人教室</span>
-        <h1>到府運動教學</h1>
-        <div class="hero-free"><span>免淋雨</span><span>免日曬</span><span>免通勤</span></div>
-        <p class="hero-sub">專業老師準時到你家，一對一陪你練瑜伽、皮拉提斯、阻力訓練。可指定女老師，首堂體驗享優惠。</p>
-        <div class="hero-ctas">
-          <a class="btn" id="heroCta" href="https://lin.ee/4qjc8dP" target="_blank" rel="noopener" data-cta="hero">加入官方 LINE 預約體驗 →</a>
+        <div class="hg hg-title">
+          <span class="hero-kicker">老師按鈴，客廳就是你的私人教室</span>
+          <h1>到府運動教學</h1>
         </div>
+        <div class="hg hg-copy">
+          <div class="hero-free"><span>免淋雨</span><span>免日曬</span><span>免通勤</span></div>
+          <p class="hero-sub">專業老師準時到你家，一對一陪你練瑜伽、皮拉提斯、阻力訓練，可指定女老師。</p>
         </div>
-        <div class="hero-trust">
-          <div class="item"><strong>100%</strong><small>教師身份證照審核</small></div>
-          <div class="item"><strong>16,000+</strong><small>全台會員</small></div>
-          <a class="item" href="https://www.ctee.com.tw/news/20250706700349-431207" target="_blank" rel="noopener"><strong>工商時報</strong><small>媒體專訪報導</small></a>
+        <div class="hg hg-cta">
+          <div class="hero-ctas">
+            <a class="btn" id="heroCta" href="https://lin.ee/4qjc8dP" target="_blank" rel="noopener" data-cta="hero">加入官方 LINE 預約體驗 →</a>
+          </div>
+          <span class="btn-note">首堂體驗享優惠・LINE 直接諮詢，不用填表</span>
         </div>
+        <ul class="hero-trust">
+          <li><strong>100%</strong><span>教師身份證照審核</span></li>
+          <li><strong>16,000+</strong><span>全台會員</span></li>
+          <li><a href="https://www.ctee.com.tw/news/20250706700349-431207" target="_blank" rel="noopener"><strong>工商時報</strong><span>媒體專訪報導</span></a></li>
+        </ul>
       </div>
       <div class="hero-right">
         <div class="sweep" id="courses">
