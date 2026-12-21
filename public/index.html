@@ -236,26 +236,31 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   /* 三大課程 */
   .courses{background:var(--paper);}
-  .course-row{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:center;margin-top:88px;}
-  .course-row:nth-child(even) .arch{order:2;}
-  .arch{position:relative;border-radius:999px 999px 10px 10px;overflow:hidden;aspect-ratio:4/5;max-width:420px;width:100%;background:linear-gradient(160deg,#E9DED3,#D8C6B6);}
-  .course-row:nth-child(odd) .arch{justify-self:end;}
-  .arch img{width:100%;height:100%;object-fit:cover;object-position:center 65%;}
-  .course-row .tag{font-size:12px;letter-spacing:.3em;color:var(--clay);font-weight:500;}
-  .course-row h3{font-size:clamp(26px,3vw,34px);letter-spacing:.1em;margin:8px 0 6px;}
-  .course-row .line{font-family:var(--serif);font-size:18px;color:var(--clay);letter-spacing:.1em;}
-  .course-row .desc{color:var(--ink-soft);font-size:15px;margin-top:18px;max-width:460px;}
-  .fit{margin:22px 0 30px;display:grid;gap:8px;}
-  .fit li{list-style:none;font-size:14.5px;padding-left:22px;position:relative;}
-  .fit li::before{content:"";position:absolute;left:2px;top:.78em;width:9px;height:1px;background:var(--clay);}
-  .fit{padding:0;}
-  .course-actions{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;}
-  .course-actions .btn{padding:14px 26px;font-size:14.5px;}
-  @media (max-width:820px){
-    .course-row{grid-template-columns:1fr;gap:28px;margin-top:64px;}
-    .course-row:nth-child(even) .arch{order:0;}
-    .course-row .arch,.course-row:nth-child(odd) .arch{justify-self:center;max-width:320px;}
-  }
+  /* 三大課程：滑動輪播（中間一張，左右露出前後張並變暗） */
+  .sweep{--sw:min(74vw,400px);position:relative;margin-top:56px;}
+  .sweep-track{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+    padding:0 calc(50% - var(--sw) / 2) 8px;-ms-overflow-style:none;scrollbar-width:none;}
+  .sweep-track::-webkit-scrollbar{display:none;}
+  .slide{flex:0 0 var(--sw);scroll-snap-align:center;padding:0 10px;transition:opacity .45s ease;}
+  .slide .arch{position:relative;border-radius:999px 999px 10px 10px;overflow:hidden;aspect-ratio:4/5;width:100%;background:linear-gradient(160deg,#E9DED3,#D8C6B6);
+    transform:scale(.9);opacity:.38;transition:transform .45s ease,opacity .45s ease;}
+  .slide .arch img{width:100%;height:100%;object-fit:cover;object-position:center 65%;}
+  .slide .body{padding:28px 6px 0;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease;pointer-events:none;}
+  .slide.is-active .arch{transform:none;opacity:1;}
+  .slide.is-active .body{opacity:1;transform:none;pointer-events:auto;}
+  .slide .tag{font-size:12px;letter-spacing:.3em;color:var(--clay);font-weight:500;}
+  .slide h3{font-size:clamp(24px,2.6vw,30px);letter-spacing:.1em;margin:6px 0 4px;font-weight:500;}
+  .slide .line{font-family:var(--serif);font-size:17px;color:var(--clay);letter-spacing:.1em;}
+  .slide .desc{color:var(--ink-soft);font-size:14.5px;margin-top:12px;}
+  .slide .btn{margin-top:20px;padding:13px 24px;font-size:14px;}
+  .sweep-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:30px;}
+  .sweep-dots{display:flex;gap:12px;}
+  .sweep-dots button{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink-soft);background:transparent;padding:0;cursor:pointer;transition:all .25s ease;}
+  .sweep-dots button[aria-current="true"]{background:var(--clay);border-color:var(--clay);}
+  .sweep-arrow{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--cream);cursor:pointer;font-size:16px;color:var(--clay-deep);transition:background .2s;}
+  .sweep-arrow:hover{background:var(--sand);}
+  .sweep-arrow:disabled{opacity:.35;cursor:default;}
+  @media (max-width:720px){ .sweep-arrow{display:none;} .slide{padding:0 6px;} .slide .body{padding-top:22px;} }
   .others{margin-top:88px;border-top:1px solid var(--line);padding-top:40px;text-align:center;}
   .others h4{font-size:17px;letter-spacing:.14em;}
   .others-list{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:18px;}
@@ -476,50 +481,51 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="sec-lede">一對一上課，老師會依你的身體狀況和目標安排，不用跟著別人的進度走。</p>
       </div>
 
-      <div class="course-list">
-        <div class="course-row reveal">
+    </div>
+    <div class="sweep reveal" id="sweep">
+      <div class="sweep-track" id="sweepTrack" aria-roledescription="carousel" aria-label="三大課程">
+        <div class="slide is-active" aria-roledescription="slide" aria-label="1 / 3">
           <div class="arch"><img src="/images/home/course-yoga.webp" data-fallback="/images/lp-home-yoga/card-yoga.webp" alt="老師在客廳一對一帶學員練瑜伽" width="1024" height="1024" loading="lazy" onerror="imgFallback(this)"></div>
-          <div>
+          <div class="body">
             <span class="tag">01　YOGA</span>
             <h3>到府瑜伽</h3>
             <p class="line">把一小時，留給呼吸</p>
-            <p class="desc">基礎瑜伽、流動瑜伽（Vinyasa）、陰瑜伽、阿斯坦加四種流派，依你的程度安排。老師帶著墊子到府，在自己家放鬆，最容易靜下來。</p>
-            <ul class="fit"><li>想放鬆紓壓、讓自己睡得好一點</li><li>久坐上班，肩頸和髖部總是緊繃</li><li>第一次接觸瑜伽，想有人從頭帶</li></ul>
-            <div class="course-actions">
-              <a class="btn" href="/home-yoga" data-course="yoga" data-pos="courses">了解到府瑜伽 →</a>
-            </div>
+            <p class="desc">基礎、流動（Vinyasa）、陰瑜伽、阿斯坦加四種流派，依你的程度安排。適合想放鬆紓壓、久坐肩頸緊繃，或第一次接觸瑜伽的你。</p>
+            <a class="btn" href="/home-yoga" data-course="yoga" data-pos="courses">了解到府瑜伽 →</a>
           </div>
         </div>
-
-        <div class="course-row reveal">
+        <div class="slide" aria-roledescription="slide" aria-label="2 / 3">
           <div class="arch"><img src="/images/home/course-pilates.webp" data-fallback="/images/lp-home-yoga/card-pilates.webp" alt="老師在客廳一對一調整學員的皮拉提斯動作" width="1024" height="1024" loading="lazy" onerror="imgFallback(this)"></div>
-          <div>
+          <div class="body">
             <span class="tag">02　PILATES</span>
             <h3>到府皮拉提斯</h3>
             <p class="line">核心，要練對才有感</p>
-            <p class="desc">墊上皮拉提斯搭配彈力圈、小球等輕量輔具，不需要核心床。老師就在旁邊，即時調整骨盆、肋骨和呼吸的位置。</p>
-            <ul class="fit"><li>坐久了圓肩駝背，想把體態找回來</li><li>產後想慢慢找回核心力量</li><li>團體課人太多，動作做錯也沒人發現</li></ul>
-            <div class="course-actions">
-              <a class="btn" href="/home-pilates" data-course="pilates" data-pos="courses">了解到府皮拉提斯 →</a>
-            </div>
+            <p class="desc">墊上加彈力圈、小球等輕量輔具，老師即時調整骨盆和呼吸。適合坐久了想改善體態、產後想找回核心的你。</p>
+            <a class="btn" href="/home-pilates" data-course="pilates" data-pos="courses">了解到府皮拉提斯 →</a>
           </div>
         </div>
-
-        <div class="course-row reveal">
+        <div class="slide" aria-roledescription="slide" aria-label="3 / 3">
           <div class="arch"><img src="/images/home/course-resistance.webp" data-fallback="/images/lp-home-yoga/card-strength.webp" alt="老師在客廳一對一帶學員做徒手深蹲" width="1024" height="1024" loading="lazy" onerror="imgFallback(this)"></div>
-          <div>
+          <div class="body">
             <span class="tag">03　RESISTANCE</span>
             <h3>到府阻力訓練</h3>
             <p class="line">不會練壯，是練出線條</p>
-            <p class="desc">從徒手和自身體重開始，控制速度和次數，練出緊實線條和體力。不用先買器材，之後想加彈力帶或啞鈴，再跟老師討論。</p>
-            <ul class="fit"><li>想要更緊實的臀腿和手臂，但不想練壯</li><li>想開始重訓，卻對健身房卻步</li><li>工作家庭兩頭忙，想把體力找回來</li></ul>
-            <div class="course-actions">
-              <a class="btn" href="/home-resistance" data-course="resistance" data-pos="courses">了解到府阻力訓練 →</a>
-            </div>
+            <p class="desc">從徒手和自身體重開始，練出緊實線條和體力，不用先買器材。適合想要線條、又對健身房卻步的你。</p>
+            <a class="btn" href="/home-resistance" data-course="resistance" data-pos="courses">了解到府阻力訓練 →</a>
           </div>
         </div>
       </div>
-
+      <div class="sweep-nav">
+        <button type="button" class="sweep-arrow" id="sweepPrev" aria-label="上一個課程">←</button>
+        <div class="sweep-dots" id="sweepDots">
+          <button type="button" aria-label="到府瑜伽" aria-current="true"></button>
+          <button type="button" aria-label="到府皮拉提斯" aria-current="false"></button>
+          <button type="button" aria-label="到府阻力訓練" aria-current="false"></button>
+        </div>
+        <button type="button" class="sweep-arrow" id="sweepNext" aria-label="下一個課程">→</button>
+      </div>
+    </div>
+    <div class="wrap">
       <div class="others reveal">
         <h4>也可以約到家裡的課程</h4>
         <div class="others-list"><span>芭蕾與中國舞</span><span>流行舞蹈</span><span>ZUMBA 有氧</span></div>
@@ -857,6 +863,38 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({event:'home_course_click', course: window.__matchCourse, cta_position:'match'});
     });
+  })();
+
+  // 三大課程滑動輪播：滑到中間的那張變亮、顯示文字；圓點與箭頭同步
+  (function(){
+    var track = document.getElementById('sweepTrack');
+    if(!track) return;
+    var slides = track.querySelectorAll('.slide');
+    var dots = document.querySelectorAll('#sweepDots button');
+    var prev = document.getElementById('sweepPrev'), next = document.getElementById('sweepNext');
+    var cur = 0;
+    function go(i){ i = Math.max(0, Math.min(slides.length-1, i)); var sl = slides[i];
+      track.scrollTo({left: sl.offsetLeft - (track.clientWidth - sl.offsetWidth)/2, behavior:'smooth'}); }
+    function setActive(i){
+      cur = i;
+      slides.forEach(function(s,j){ s.classList.toggle('is-active', j===i); });
+      dots.forEach(function(d,j){ d.setAttribute('aria-current', j===i ? 'true' : 'false'); });
+      if(prev) prev.disabled = i===0; if(next) next.disabled = i===slides.length-1;
+    }
+    var t;
+    track.addEventListener('scroll', function(){
+      clearTimeout(t);
+      t = setTimeout(function(){
+        var mid = track.scrollLeft + track.clientWidth/2, best = 0, bd = Infinity;
+        slides.forEach(function(s,j){ var c = s.offsetLeft + s.offsetWidth/2, d = Math.abs(c-mid); if(d<bd){bd=d;best=j;} });
+        setActive(best);
+      }, 60);
+    }, {passive:true});
+    dots.forEach(function(d,j){ d.addEventListener('click', function(){ go(j); }); });
+    slides.forEach(function(s,j){ s.querySelector('.arch').addEventListener('click', function(){ if(j!==cur) go(j); }); });
+    if(prev) prev.addEventListener('click', function(){ go(cur-1); });
+    if(next) next.addEventListener('click', function(){ go(cur+1); });
+    setActive(0);
   })();
 
   // 隱私權政策（可展開，支援 /#privacy-policy 直接開啟；三個落地頁都連到這裡）
