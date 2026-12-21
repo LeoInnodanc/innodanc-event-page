@@ -178,15 +178,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   /* HERO：左＝標語＋LINE＋信任列；右＝三大課程輪播 */
   .hero{position:relative;padding:36px 0 56px;background:linear-gradient(120deg,#F1EAE3 0%,#E9DFD6 60%,#E2D5C9 100%);overflow:hidden;}
-  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:stretch;}
+  /* 左欄：信任列貼齊底部、與右欄箭頭列切齊；標語區在上方剩餘高度置中 */
+  .hero-left{display:flex;flex-direction:column;}
+  .hero-main{margin:auto 0;padding:12px 0 24px;}
   .hero-kicker{display:block;font-size:14px;letter-spacing:.24em;color:var(--clay);font-weight:500;}
   .hero h1{font-size:clamp(44px,5.2vw,74px);letter-spacing:.12em;color:var(--clay);line-height:1.2;margin:14px 0 22px -.04em;white-space:nowrap;}
   .hero-free{display:flex;gap:24px;font-family:var(--serif);font-size:clamp(16px,1.6vw,19px);letter-spacing:.24em;color:var(--ink);}
   .hero-sub{font-size:15px;color:var(--ink-soft);margin-top:14px;max-width:460px;}
   .hero-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:30px;}
   .hero-ctas .text-link{font-size:14px;}
-  .hero-trust{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;border-top:1px solid var(--line);max-width:500px;}
-  .hero-trust .item{padding:18px 8px 0;text-align:left;}
+  .hero-trust{display:grid;grid-template-columns:repeat(3,1fr);margin-top:auto;border-top:1px solid var(--line);max-width:500px;}
+  .hero-trust .item{padding:18px 8px 2px;text-align:left;}
   .hero-trust .item + .item{border-left:1px solid var(--line);padding-left:18px;}
   .hero-trust strong{display:block;font-family:var(--serif);font-weight:500;font-size:19px;color:var(--clay);letter-spacing:.06em;}
   .hero-trust small{display:block;font-size:12px;color:var(--ink-soft);letter-spacing:.06em;margin-top:2px;}
@@ -195,6 +198,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media (max-width:900px){
     .hero{padding:32px 0 48px;}
     .hero-grid{display:block;}
+    .hero-main{padding:0;}
     .hero h1{font-size:12vw;letter-spacing:.08em;margin:10px 0 14px;}
     .hero-kicker{font-size:12px;letter-spacing:.16em;}
     .hero-free{gap:16px;font-size:14.5px;letter-spacing:.16em;}
@@ -202,6 +206,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .hero-ctas{margin-top:20px;}
     .hero-right{margin-top:36px;}
     .hero-trust{margin-top:36px;max-width:none;}
+    .hero-trust .item{padding-bottom:0;}
     .hero-trust .item{text-align:center;padding:14px 4px 0;}
     .hero-trust .item + .item{padding-left:4px;}
     .hero-trust strong{font-size:15.5px;}
@@ -412,12 +417,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-left">
+        <div class="hero-main">
         <span class="hero-kicker">老師按鈴，客廳就是你的私人教室</span>
         <h1>到府運動教學</h1>
         <div class="hero-free"><span>免淋雨</span><span>免日曬</span><span>免通勤</span></div>
         <p class="hero-sub">專業老師準時到你家，一對一陪你練瑜伽、皮拉提斯、阻力訓練。可指定女老師，首堂體驗享優惠。</p>
         <div class="hero-ctas">
           <a class="btn" id="heroCta" href="https://lin.ee/4qjc8dP" target="_blank" rel="noopener" data-cta="hero">加入官方 LINE 預約體驗 →</a>
+        </div>
         </div>
         <div class="hero-trust">
           <div class="item"><strong>100%</strong><small>教師身份證照審核</small></div>
