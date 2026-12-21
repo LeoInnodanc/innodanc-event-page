@@ -212,33 +212,33 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* 三大課程 */
   .courses{background:var(--paper);}
   /* 三大課程：滑動輪播（中間一張，左右露出前後張並變暗） */
-  .sweep{container-type:inline-size;--sw:min(58cqw,320px);position:relative;}
-  .others-sec{padding:72px 0 0;}
-  .sweep-track{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
-    padding:0 calc(50% - var(--sw) / 2) 8px;-ms-overflow-style:none;scrollbar-width:none;}
-  .sweep-track::-webkit-scrollbar{display:none;}
-  .slide{flex:0 0 var(--sw);scroll-snap-align:center;padding:0 10px;transition:opacity .45s ease;}
-  .slide .arch{position:relative;border-radius:999px 999px 10px 10px;overflow:hidden;aspect-ratio:4/5;width:100%;background:linear-gradient(160deg,#E9DED3,#D8C6B6);
-    transform:scale(.9);opacity:.38;transition:transform .45s ease,opacity .45s ease;}
-  .slide .arch img{width:100%;height:100%;object-fit:cover;object-position:center 65%;}
-  .slide .body{padding:22px 6px 0;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease;pointer-events:none;}
-  .slide.is-active .arch{transform:none;opacity:1;}
-  .slide:not(.is-active) .arch{cursor:pointer;}
-  .slide.is-active .body{opacity:1;transform:none;pointer-events:auto;}
-  .slide .tag{font-size:12px;letter-spacing:.3em;color:var(--clay);font-weight:500;}
-  .slide h3{font-size:clamp(24px,2.6vw,30px);letter-spacing:.1em;margin:6px 0 4px;font-weight:500;}
-  .slide .line{font-family:var(--serif);font-size:17px;color:var(--clay);letter-spacing:.1em;}
-  .slide .desc{color:var(--ink-soft);font-size:14px;margin-top:10px;line-height:1.75;}
-  .slide .btn{margin-top:20px;padding:13px 24px;font-size:14px;}
+  .sweep{container-type:inline-size;--sw:min(56cqw,310px);position:relative;user-select:none;-webkit-user-select:none;}
+  /* 旋轉門：三張圖疊在同一個舞台，左右兩張往中間收、躲在主圖後面；無限循環 */
+  .sweep-stage{position:relative;height:calc(var(--sw) * 1.25);touch-action:pan-y;cursor:grab;outline:none;}
+  .sweep-stage.dragging{cursor:grabbing;}
+  .sweep-stage .arch{position:absolute;top:0;left:50%;width:var(--sw);margin-left:calc(var(--sw) / -2);border-radius:999px 999px 10px 10px;overflow:hidden;aspect-ratio:4/5;
+    background:linear-gradient(160deg,#E9DED3,#D8C6B6);box-shadow:0 14px 34px rgba(59,46,40,.10);
+    transition:transform .55s cubic-bezier(.22,.7,.2,1),opacity .55s ease,filter .55s ease;will-change:transform;}
+  .sweep-stage.dragging .arch{transition:none;}
+  .sweep-stage .arch img{width:100%;height:100%;object-fit:cover;object-position:center 65%;pointer-events:none;-webkit-user-drag:none;}
+  .sweep-stage .arch.pos-c{z-index:3;opacity:1;filter:none;}
+  .sweep-stage .arch.pos-l,.sweep-stage .arch.pos-r{z-index:2;opacity:.5;filter:saturate(.8);cursor:pointer;}
+  .sweep-bodies{display:grid;}
+  .sweep-bodies .body{grid-area:1/1;max-width:calc(var(--sw) + 40px);margin:0 auto;width:100%;padding:24px 4px 0;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease,visibility 0s .4s;}
+  .sweep-bodies .body.is-active{opacity:1;visibility:visible;transform:none;transition:opacity .4s ease .1s,transform .4s ease .1s,visibility 0s;}
+  .sweep .tag{font-size:12px;letter-spacing:.3em;color:var(--clay);font-weight:500;}
+  .sweep h3{font-size:clamp(24px,2.6vw,30px);letter-spacing:.1em;margin:6px 0 4px;font-weight:500;}
+  .sweep .line{font-family:var(--serif);font-size:17px;color:var(--clay);letter-spacing:.1em;}
+  .sweep .desc{color:var(--ink-soft);font-size:14px;margin-top:10px;line-height:1.75;}
+  .sweep .body .btn{margin-top:20px;padding:13px 24px;font-size:14px;}
   .sweep-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:22px;}
   .sweep-dots{display:flex;gap:12px;}
   .sweep-dots button{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink-soft);background:transparent;padding:0;cursor:pointer;transition:all .25s ease;}
   .sweep-dots button[aria-current="true"]{background:var(--clay);border-color:var(--clay);}
   .sweep-arrow{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--cream);cursor:pointer;font-size:16px;color:var(--clay-deep);transition:background .2s;}
   .sweep-arrow:hover{background:var(--sand);}
-  .sweep-arrow:disabled{opacity:.35;cursor:default;}
-  @media (max-width:900px){ .sweep{--sw:min(74cqw,400px);} }
-  @media (max-width:720px){ .sweep-arrow{display:none;} .slide{padding:0 6px;} .slide .body{padding-top:22px;} }
+  @media (max-width:900px){ .sweep{--sw:min(64cqw,360px);} }
+  @media (max-width:720px){ .sweep-arrow{display:none;} .sweep-bodies .body{padding-top:20px;} }
   .others{text-align:center;}
   .others h4{font-size:17px;letter-spacing:.14em;}
   .others-list{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:18px;}
@@ -424,36 +424,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div class="hero-right">
         <div class="sweep" id="courses">
-          <div class="sweep-track" id="sweepTrack" aria-roledescription="carousel" aria-label="三大課程">
-            <div class="slide" aria-roledescription="slide" aria-label="1 / 3">
-              <div class="arch"><img src="/images/home/course-pilates.webp" data-fallback="/images/lp-home-yoga/card-pilates.webp" alt="老師在客廳一對一調整學員的皮拉提斯動作" width="1024" height="1024" onerror="imgFallback(this)"></div>
-              <div class="body">
+          <div class="sweep-stage" id="sweepStage" tabindex="0" aria-roledescription="carousel" aria-label="三大課程，可左右拖曳或用方向鍵切換">
+            <div class="arch" data-i="0" role="group" aria-roledescription="slide" aria-label="到府皮拉提斯（1 / 3）"><img src="/images/home/course-pilates.webp" data-fallback="/images/lp-home-yoga/card-pilates.webp" alt="老師在客廳一對一調整學員的皮拉提斯動作" width="1024" height="1024" onerror="imgFallback(this)"></div>
+            <div class="arch" data-i="1" role="group" aria-roledescription="slide" aria-label="到府瑜伽（2 / 3）"><img src="/images/home/course-yoga.webp" data-fallback="/images/lp-home-yoga/card-yoga.webp" alt="老師在客廳一對一帶學員練瑜伽" width="1024" height="1024" onerror="imgFallback(this)"></div>
+            <div class="arch" data-i="2" role="group" aria-roledescription="slide" aria-label="到府阻力訓練（3 / 3）"><img src="/images/home/course-resistance.webp" data-fallback="/images/lp-home-yoga/card-strength.webp" alt="老師在客廳一對一帶學員做徒手深蹲" width="1024" height="1024" onerror="imgFallback(this)"></div>
+          </div>
+          <div class="sweep-bodies" id="sweepBodies" aria-live="polite">
+            <div class="body" data-i="0">
                 <span class="tag">PILATES</span>
                 <h3>到府皮拉提斯</h3>
                 <p class="line">核心，要練對才有感</p>
                 <p class="desc">墊上加彈力圈、小球等輕量輔具，老師即時調整骨盆和呼吸。適合坐久了想改善體態、產後想找回核心的你。</p>
                 <a class="btn" href="/home-pilates" data-course="pilates" data-pos="hero">了解到府皮拉提斯 →</a>
-              </div>
             </div>
-            <div class="slide" aria-roledescription="slide" aria-label="2 / 3">
-              <div class="arch"><img src="/images/home/course-yoga.webp" data-fallback="/images/lp-home-yoga/card-yoga.webp" alt="老師在客廳一對一帶學員練瑜伽" width="1024" height="1024" onerror="imgFallback(this)"></div>
-              <div class="body">
+            <div class="body" data-i="1">
                 <span class="tag">YOGA</span>
                 <h3>到府瑜伽</h3>
                 <p class="line">把一小時，留給呼吸</p>
                 <p class="desc">基礎、流動（Vinyasa）、陰瑜伽、阿斯坦加四種流派，依你的程度安排。適合想放鬆紓壓、久坐肩頸緊繃，或第一次接觸瑜伽的你。</p>
                 <a class="btn" href="/home-yoga" data-course="yoga" data-pos="hero">了解到府瑜伽 →</a>
-              </div>
             </div>
-            <div class="slide" aria-roledescription="slide" aria-label="3 / 3">
-              <div class="arch"><img src="/images/home/course-resistance.webp" data-fallback="/images/lp-home-yoga/card-strength.webp" alt="老師在客廳一對一帶學員做徒手深蹲" width="1024" height="1024" onerror="imgFallback(this)"></div>
-              <div class="body">
+            <div class="body" data-i="2">
                 <span class="tag">RESISTANCE</span>
                 <h3>到府阻力訓練</h3>
                 <p class="line">不會練壯，是練出線條</p>
                 <p class="desc">從徒手和自身體重開始，練出緊實線條和體力，不用先買器材。適合想要線條、又對健身房卻步的你。</p>
                 <a class="btn" href="/home-resistance" data-course="resistance" data-pos="hero">了解到府阻力訓練 →</a>
-              </div>
             </div>
           </div>
           <div class="sweep-nav">
@@ -812,42 +808,59 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     });
   })();
 
-  // 三大課程滑動輪播：滑到中間的那張變亮、顯示文字；圓點與箭頭同步
+  // 三大課程輪播（旋轉門）：無限循環；可拖曳（滑鼠／手指）、點兩側圖、圓點、箭頭、鍵盤左右鍵
   (function(){
-    var track = document.getElementById('sweepTrack');
-    if(!track) return;
-    var slides = track.querySelectorAll('.slide');
+    var stage = document.getElementById('sweepStage');
+    if(!stage) return;
+    var arches = Array.prototype.slice.call(stage.querySelectorAll('.arch'));
+    var bodies = document.querySelectorAll('#sweepBodies .body');
     var dots = document.querySelectorAll('#sweepDots button');
-    var prev = document.getElementById('sweepPrev'), next = document.getElementById('sweepNext');
-    var cur = 0;
-    function go(i){ i = Math.max(0, Math.min(slides.length-1, i)); var sl = slides[i];
-      track.scrollTo({left: sl.offsetLeft - (track.clientWidth - sl.offsetWidth)/2, behavior:'smooth'}); }
-    function setActive(i){
-      cur = i;
-      slides.forEach(function(s,j){ s.classList.toggle('is-active', j===i); });
-      dots.forEach(function(d,j){ d.setAttribute('aria-current', j===i ? 'true' : 'false'); });
-      if(prev) prev.disabled = i===0; if(next) next.disabled = i===slides.length-1;
+    var N = arches.length, cur = 1; // 預設停在中間那張（瑜伽）
+    function sideShift(){ return arches[0].offsetWidth * 0.62; } // 左右兩張往中間收的距離
+    function offsetOf(i){ var o = ((i - cur) % N + N) % N; return o > N/2 ? o - N : o; } // -1 / 0 / 1
+    function layout(drag){
+      var d = sideShift(), f = drag || 0;
+      arches.forEach(function(el,i){
+        var o = offsetOf(i), x = o * d + f, sc = o === 0 ? 1 : .84;
+        if(f){ var p = Math.min(1, Math.abs(f)/d); sc = o === 0 ? 1 - .16*p : (Math.sign(f) === -o ? .84 + .16*p : .84); }
+        el.style.transform = 'translateX(' + x + 'px) scale(' + sc + ')';
+        el.classList.toggle('pos-c', o === 0); el.classList.toggle('pos-l', o === -1); el.classList.toggle('pos-r', o === 1);
+      });
     }
-    var t;
-    track.addEventListener('scroll', function(){
-      clearTimeout(t);
-      t = setTimeout(function(){
-        var mid = track.scrollLeft + track.clientWidth/2, best = 0, bd = Infinity;
-        slides.forEach(function(s,j){ var c = s.offsetLeft + s.offsetWidth/2, d = Math.abs(c-mid); if(d<bd){bd=d;best=j;} });
-        setActive(best);
-      }, 60);
-    }, {passive:true});
-    dots.forEach(function(d,j){ d.addEventListener('click', function(){ go(j); }); });
-    slides.forEach(function(s,j){ s.querySelector('.arch').addEventListener('click', function(){ if(j!==cur) go(j); }); });
-    if(prev) prev.addEventListener('click', function(){ go(cur-1); });
-    if(next) next.addEventListener('click', function(){ go(cur+1); });
-    // 一開始停在中間那張（瑜伽），左右都露出前後張
-    var START = 1;
-    function jump(){ var sl = slides[START]; track.style.scrollBehavior='auto';
-      track.scrollLeft = sl.offsetLeft - (track.clientWidth - sl.offsetWidth)/2; track.style.scrollBehavior=''; setActive(START); }
-    jump();
-    window.addEventListener('load', jump);
-    if(document.fonts && document.fonts.ready){ document.fonts.ready.then(jump); }
+    function go(i){
+      cur = ((i % N) + N) % N; layout();
+      bodies.forEach(function(b,j){ b.classList.toggle('is-active', j === cur); });
+      dots.forEach(function(dt,j){ dt.setAttribute('aria-current', j === cur ? 'true' : 'false'); });
+    }
+    // 拖曳
+    var startX = null, dx = 0, moved = false;
+    stage.addEventListener('pointerdown', function(e){
+      if(e.button !== undefined && e.button !== 0) return;
+      startX = e.clientX; dx = 0; moved = false;
+    });
+    stage.addEventListener('pointermove', function(e){
+      if(startX === null) return;
+      dx = e.clientX - startX;
+      if(Math.abs(dx) > 6){
+        if(!moved && stage.setPointerCapture){ try{ stage.setPointerCapture(e.pointerId); }catch(err){} }
+        moved = true; stage.classList.add('dragging'); layout(Math.max(-sideShift(), Math.min(sideShift(), dx))); }
+    });
+    function end(){
+      if(startX === null) return;
+      stage.classList.remove('dragging'); startX = null;
+      var th = Math.min(60, sideShift() * .25);
+      if(dx < -th) go(cur + 1); else if(dx > th) go(cur - 1); else layout();
+    }
+    stage.addEventListener('pointerup', end);
+    stage.addEventListener('pointercancel', end);
+    // 點兩側圖：轉到那張
+    arches.forEach(function(el,i){ el.addEventListener('click', function(){ if(!moved && i !== cur) go(i); }); });
+    stage.addEventListener('keydown', function(e){ if(e.key === 'ArrowRight'){ go(cur+1); e.preventDefault(); } if(e.key === 'ArrowLeft'){ go(cur-1); e.preventDefault(); } });
+    dots.forEach(function(dt,j){ dt.addEventListener('click', function(){ go(j); }); });
+    document.getElementById('sweepPrev').addEventListener('click', function(){ go(cur-1); });
+    document.getElementById('sweepNext').addEventListener('click', function(){ go(cur+1); });
+    window.addEventListener('resize', function(){ layout(); });
+    go(cur);
   })();
 
   // 隱私權政策（可展開，支援 /#privacy-policy 直接開啟；三個落地頁都連到這裡）
