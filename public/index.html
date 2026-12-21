@@ -176,68 +176,44 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .burger{display:block;}
   }
 
-  /* HERO：一個承諾＋三個入口（選了就進該運動的落地頁） */
-  .hero{position:relative;padding:44px 0 64px;background:linear-gradient(120deg,#F1EAE3 0%,#E9DFD6 60%,#E2D5C9 100%);}
-  .hero-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:48px;align-items:stretch;}
-  .hero-media{position:relative;border-radius:200px 200px 14px 14px;overflow:hidden;background:linear-gradient(160deg,#E9DED3,#D8C6B6);min-height:100%;}
-  .hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;}
-  .hero-copy{padding:12px 0 22px;}
+  /* HERO：左＝標語＋LINE＋信任列；右＝三大課程輪播 */
+  .hero{position:relative;padding:36px 0 56px;background:linear-gradient(120deg,#F1EAE3 0%,#E9DFD6 60%,#E2D5C9 100%);overflow:hidden;}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;}
   .hero-kicker{display:block;font-size:14px;letter-spacing:.24em;color:var(--clay);font-weight:500;}
-  .hero h1{font-size:clamp(44px,5.4vw,76px);letter-spacing:.12em;color:var(--clay);line-height:1.2;margin:14px 0 22px -.04em;white-space:nowrap;}
-  .hero h1 .ph{display:inline-block;}
+  .hero h1{font-size:clamp(44px,5.2vw,74px);letter-spacing:.12em;color:var(--clay);line-height:1.2;margin:14px 0 22px -.04em;white-space:nowrap;}
   .hero-free{display:flex;gap:24px;font-family:var(--serif);font-size:clamp(16px,1.6vw,19px);letter-spacing:.24em;color:var(--ink);}
-  .hero-sub{font-size:15px;color:var(--ink-soft);margin-top:12px;max-width:460px;}
-  .pick{padding:6px 0 0;}
-  .pick-label{font-family:var(--serif);font-size:18px;letter-spacing:.14em;margin-bottom:18px;}
-  .pick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
-  .pick-card{display:block;background:var(--paper);border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px rgba(59,46,40,.06);transition:transform .25s ease,box-shadow .25s ease;}
-  .pick-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(59,46,40,.10);}
-  .pick-card .ph-img{aspect-ratio:1/1;background:linear-gradient(160deg,#E9DED3,#D8C6B6);overflow:hidden;}
-  .pick-card .ph-img img{width:100%;height:100%;object-fit:cover;object-position:center 72%;}
-  .pick-card .meta{padding:14px 16px 16px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;}
-  .pick-card .tag{display:block;font-size:10.5px;letter-spacing:.26em;color:var(--clay);font-weight:500;}
-  .pick-card h3{font-size:20px;letter-spacing:.1em;margin:2px 0 2px;}
-  .pick-card p{font-size:13px;color:var(--ink-soft);letter-spacing:.04em;}
-  .pick-card .go{flex-shrink:0;width:34px;height:34px;border-radius:50%;border:1px solid var(--clay);color:var(--clay);display:flex;align-items:center;justify-content:center;font-size:15px;transition:background .2s,color .2s;}
-  .pick-card:hover .go{background:var(--clay-deep);color:#fff;border-color:var(--clay-deep);}
-  .pick-more{margin-top:22px;font-size:14px;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:8px 22px;}
-  @media (max-width:900px) and (min-width:721px){ .hero-grid{grid-template-columns:1fr;} .hero-media{display:none;} }
-  @media (max-width:720px){
-    .hero{background:var(--cream);padding:32px 0 44px;}
+  .hero-sub{font-size:15px;color:var(--ink-soft);margin-top:14px;max-width:460px;}
+  .hero-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:30px;}
+  .hero-ctas .text-link{font-size:14px;}
+  .hero-trust{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;border-top:1px solid var(--line);max-width:500px;}
+  .hero-trust .item{padding:18px 8px 0;text-align:left;}
+  .hero-trust .item + .item{border-left:1px solid var(--line);padding-left:18px;}
+  .hero-trust strong{display:block;font-family:var(--serif);font-weight:500;font-size:19px;color:var(--clay);letter-spacing:.06em;}
+  .hero-trust small{display:block;font-size:12px;color:var(--ink-soft);letter-spacing:.06em;margin-top:2px;}
+  .hero-trust a small{text-decoration:underline;text-underline-offset:3px;}
+  .hero-right{min-width:0;}
+  @media (max-width:900px){
+    .hero{padding:32px 0 48px;}
     .hero-grid{display:block;}
-    .hero-media{display:none;} /* 手機首屏把位置讓給三張入口卡 */
-    .hero-copy{padding:4px 0 0;}
-    .hero-kicker{font-size:12px;letter-spacing:.16em;}
     .hero h1{font-size:12vw;letter-spacing:.08em;margin:10px 0 14px;}
+    .hero-kicker{font-size:12px;letter-spacing:.16em;}
     .hero-free{gap:16px;font-size:14.5px;letter-spacing:.16em;}
     .hero-sub{font-size:14px;margin-top:10px;}
-    .pick{padding:22px 0 0;}
-    .pick-label{font-size:15px;margin-bottom:12px;}
-    .pick-grid{gap:10px;}
-    .pick-card{border-radius:12px;}
-    .pick-card .ph-img{aspect-ratio:4/5;}
-    .pick-card .meta{display:block;padding:10px 10px 12px;}
-    .pick-card .tag{font-size:8.5px;letter-spacing:.14em;}
-    .pick-card h3{font-size:15.5px;letter-spacing:.04em;}
-    .pick-card p{font-size:11.5px;line-height:1.5;margin-top:2px;}
-    .pick-card .go{display:none;}
-    .pick-more{font-size:13px;gap:6px 16px;margin-top:16px;}
+    .hero-ctas{margin-top:20px;}
+    .hero-right{margin-top:36px;}
+    .hero-trust{margin-top:36px;max-width:none;}
+    .hero-trust .item{text-align:center;padding:14px 4px 0;}
+    .hero-trust .item + .item{padding-left:4px;}
+    .hero-trust strong{font-size:15.5px;}
+    .hero-trust small{font-size:11px;}
   }
-
-  /* 信任列 */
-  .trust-bar{padding:0;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
-  .trust-bar .wrap{display:grid;grid-template-columns:repeat(3,1fr);}
-  .trust-bar .item{padding:26px 12px;text-align:center;}
-  .trust-bar .item + .item{border-left:1px solid var(--line);}
-  .trust-bar strong{display:block;font-family:var(--serif);font-weight:500;font-size:19px;color:var(--clay);letter-spacing:.06em;}
-  .trust-bar small{display:block;font-size:12.5px;color:var(--ink-soft);letter-spacing:.08em;margin-top:2px;}
-  .trust-bar a small{text-decoration:underline;text-underline-offset:3px;}
-  @media (max-width:720px){ .trust-bar .item{padding:18px 4px;} .trust-bar strong{font-size:15.5px;} .trust-bar small{font-size:11px;} }
+  @media (max-width:420px){ .hero-ctas .btn{width:100%;} }
 
   /* 三大課程 */
   .courses{background:var(--paper);}
   /* 三大課程：滑動輪播（中間一張，左右露出前後張並變暗） */
-  .sweep{--sw:min(74vw,400px);position:relative;margin-top:56px;}
+  .sweep{container-type:inline-size;--sw:min(58cqw,320px);position:relative;}
+  .others-sec{padding:72px 0 0;}
   .sweep-track{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
     padding:0 calc(50% - var(--sw) / 2) 8px;-ms-overflow-style:none;scrollbar-width:none;}
   .sweep-track::-webkit-scrollbar{display:none;}
@@ -245,24 +221,25 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .slide .arch{position:relative;border-radius:999px 999px 10px 10px;overflow:hidden;aspect-ratio:4/5;width:100%;background:linear-gradient(160deg,#E9DED3,#D8C6B6);
     transform:scale(.9);opacity:.38;transition:transform .45s ease,opacity .45s ease;}
   .slide .arch img{width:100%;height:100%;object-fit:cover;object-position:center 65%;}
-  .slide .body{padding:28px 6px 0;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease;pointer-events:none;}
+  .slide .body{padding:22px 6px 0;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease;pointer-events:none;}
   .slide.is-active .arch{transform:none;opacity:1;}
   .slide:not(.is-active) .arch{cursor:pointer;}
   .slide.is-active .body{opacity:1;transform:none;pointer-events:auto;}
   .slide .tag{font-size:12px;letter-spacing:.3em;color:var(--clay);font-weight:500;}
   .slide h3{font-size:clamp(24px,2.6vw,30px);letter-spacing:.1em;margin:6px 0 4px;font-weight:500;}
   .slide .line{font-family:var(--serif);font-size:17px;color:var(--clay);letter-spacing:.1em;}
-  .slide .desc{color:var(--ink-soft);font-size:14.5px;margin-top:12px;}
+  .slide .desc{color:var(--ink-soft);font-size:14px;margin-top:10px;line-height:1.75;}
   .slide .btn{margin-top:20px;padding:13px 24px;font-size:14px;}
-  .sweep-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:30px;}
+  .sweep-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:22px;}
   .sweep-dots{display:flex;gap:12px;}
   .sweep-dots button{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink-soft);background:transparent;padding:0;cursor:pointer;transition:all .25s ease;}
   .sweep-dots button[aria-current="true"]{background:var(--clay);border-color:var(--clay);}
   .sweep-arrow{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--cream);cursor:pointer;font-size:16px;color:var(--clay-deep);transition:background .2s;}
   .sweep-arrow:hover{background:var(--sand);}
   .sweep-arrow:disabled{opacity:.35;cursor:default;}
+  @media (max-width:900px){ .sweep{--sw:min(74cqw,400px);} }
   @media (max-width:720px){ .sweep-arrow{display:none;} .slide{padding:0 6px;} .slide .body{padding-top:22px;} }
-  .others{margin-top:88px;border-top:1px solid var(--line);padding-top:40px;text-align:center;}
+  .others{text-align:center;}
   .others h4{font-size:17px;letter-spacing:.14em;}
   .others-list{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:18px;}
   .others-list span{border:1px solid var(--line);background:var(--cream);border-radius:999px;padding:8px 18px;font-size:13.5px;color:var(--ink);letter-spacing:.06em;}
@@ -431,101 +408,70 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-left">
-      <div class="hero-copy">
         <span class="hero-kicker">老師按鈴，客廳就是你的私人教室</span>
         <h1>到府運動教學</h1>
         <div class="hero-free"><span>免淋雨</span><span>免日曬</span><span>免通勤</span></div>
-        <p class="hero-sub">專業老師準時到你家，一對一看著你的每個動作。可指定女老師，首堂體驗享優惠。</p>
-      </div>
-      <div class="pick">
-        <p class="pick-label">你想練哪一種？</p>
-        <div class="pick-grid">
-          <a class="pick-card" href="/home-yoga" data-course="yoga" data-pos="hero">
-            <div class="ph-img"><img src="/images/home/course-yoga.webp" data-fallback="/images/lp-home-yoga/card-yoga.webp" alt="到府瑜伽" width="1024" height="1024" onerror="imgFallback(this)"></div>
-            <div class="meta"><div><span class="tag">YOGA</span><h3>瑜伽</h3><p>放鬆・好眠</p></div><span class="go" aria-hidden="true">→</span></div>
-          </a>
-          <a class="pick-card" href="/home-pilates" data-course="pilates" data-pos="hero">
-            <div class="ph-img"><img src="/images/home/course-pilates.webp" data-fallback="/images/lp-home-yoga/card-pilates.webp" alt="到府皮拉提斯" width="1024" height="1024" onerror="imgFallback(this)"></div>
-            <div class="meta"><div><span class="tag">PILATES</span><h3>皮拉提斯</h3><p>核心・體態</p></div><span class="go" aria-hidden="true">→</span></div>
-          </a>
-          <a class="pick-card" href="/home-resistance" data-course="resistance" data-pos="hero">
-            <div class="ph-img"><img src="/images/home/course-resistance.webp" data-fallback="/images/lp-home-yoga/card-strength.webp" alt="到府阻力訓練" width="1024" height="1024" onerror="imgFallback(this)"></div>
-            <div class="meta"><div><span class="tag">RESISTANCE</span><h3>阻力訓練</h3><p>線條・不練壯</p></div><span class="go" aria-hidden="true">→</span></div>
-          </a>
-        </div>
-        <div class="pick-more">
+        <p class="hero-sub">專業老師準時到你家，一對一陪你練瑜伽、皮拉提斯、阻力訓練。可指定女老師，首堂體驗享優惠。</p>
+        <div class="hero-ctas">
+          <a class="btn" id="heroCta" href="https://lin.ee/4qjc8dP" target="_blank" rel="noopener" data-cta="hero">加入官方 LINE 預約體驗 →</a>
           <a class="text-link" href="#match">還不確定？兩個問題幫你選</a>
-          <a class="text-link" href="https://lin.ee/4qjc8dP" target="_blank" rel="noopener" data-cta="hero">直接加 LINE 問 →</a>
+        </div>
+        <div class="hero-trust">
+          <div class="item"><strong>100%</strong><small>教師身份證照審核</small></div>
+          <div class="item"><strong>16,000+</strong><small>全台會員</small></div>
+          <a class="item" href="https://www.ctee.com.tw/news/20250706700349-431207" target="_blank" rel="noopener"><strong>工商時報</strong><small>媒體專訪報導</small></a>
         </div>
       </div>
-      </div>
-        <div class="hero-media">
-          <img src="/images/home/hero.webp" data-fallback="/images/lp-home-pilates/hero-mobile.webp" alt="老師帶著瑜伽墊到府，學員在玄關笑著開門" width="1024" height="1536" fetchpriority="high" onerror="imgFallback(this)">
+      <div class="hero-right">
+        <div class="sweep" id="courses">
+          <div class="sweep-track" id="sweepTrack" aria-roledescription="carousel" aria-label="三大課程">
+            <div class="slide" aria-roledescription="slide" aria-label="1 / 3">
+              <div class="arch"><img src="/images/home/course-pilates.webp" data-fallback="/images/lp-home-yoga/card-pilates.webp" alt="老師在客廳一對一調整學員的皮拉提斯動作" width="1024" height="1024" onerror="imgFallback(this)"></div>
+              <div class="body">
+                <span class="tag">PILATES</span>
+                <h3>到府皮拉提斯</h3>
+                <p class="line">核心，要練對才有感</p>
+                <p class="desc">墊上加彈力圈、小球等輕量輔具，老師即時調整骨盆和呼吸。適合坐久了想改善體態、產後想找回核心的你。</p>
+                <a class="btn" href="/home-pilates" data-course="pilates" data-pos="hero">了解到府皮拉提斯 →</a>
+              </div>
+            </div>
+            <div class="slide" aria-roledescription="slide" aria-label="2 / 3">
+              <div class="arch"><img src="/images/home/course-yoga.webp" data-fallback="/images/lp-home-yoga/card-yoga.webp" alt="老師在客廳一對一帶學員練瑜伽" width="1024" height="1024" onerror="imgFallback(this)"></div>
+              <div class="body">
+                <span class="tag">YOGA</span>
+                <h3>到府瑜伽</h3>
+                <p class="line">把一小時，留給呼吸</p>
+                <p class="desc">基礎、流動（Vinyasa）、陰瑜伽、阿斯坦加四種流派，依你的程度安排。適合想放鬆紓壓、久坐肩頸緊繃，或第一次接觸瑜伽的你。</p>
+                <a class="btn" href="/home-yoga" data-course="yoga" data-pos="hero">了解到府瑜伽 →</a>
+              </div>
+            </div>
+            <div class="slide" aria-roledescription="slide" aria-label="3 / 3">
+              <div class="arch"><img src="/images/home/course-resistance.webp" data-fallback="/images/lp-home-yoga/card-strength.webp" alt="老師在客廳一對一帶學員做徒手深蹲" width="1024" height="1024" onerror="imgFallback(this)"></div>
+              <div class="body">
+                <span class="tag">RESISTANCE</span>
+                <h3>到府阻力訓練</h3>
+                <p class="line">不會練壯，是練出線條</p>
+                <p class="desc">從徒手和自身體重開始，練出緊實線條和體力，不用先買器材。適合想要線條、又對健身房卻步的你。</p>
+                <a class="btn" href="/home-resistance" data-course="resistance" data-pos="hero">了解到府阻力訓練 →</a>
+              </div>
+            </div>
+          </div>
+          <div class="sweep-nav">
+            <button type="button" class="sweep-arrow" id="sweepPrev" aria-label="上一個課程">←</button>
+            <div class="sweep-dots" id="sweepDots">
+              <button type="button" aria-label="到府皮拉提斯" aria-current="false"></button>
+              <button type="button" aria-label="到府瑜伽" aria-current="true"></button>
+              <button type="button" aria-label="到府阻力訓練" aria-current="false"></button>
+            </div>
+            <button type="button" class="sweep-arrow" id="sweepNext" aria-label="下一個課程">→</button>
+          </div>
         </div>
+      </div>
     </div>
   </section>
 
-  <section class="trust-bar">
-    <div class="wrap">
-      <div class="item"><strong>100%</strong><small>教師身份證照審核</small></div>
-      <div class="item"><strong>16,000+</strong><small>全台會員</small></div>
-      <a class="item" href="https://www.ctee.com.tw/news/20250706700349-431207" target="_blank" rel="noopener"><strong>工商時報</strong><small>媒體專訪報導</small></a>
-    </div>
-  </section>
-
-  <!-- 三大課程 -->
-  <section class="courses" id="courses">
-    <div class="wrap">
-      <div class="center reveal">
-        <span class="eyebrow">COURSES</span>
-        <h2 class="sec-title"><span class="ph">三種到府課程，</span><span class="ph">都從你的程度開始</span></h2>
-        <p class="sec-lede">一對一上課，老師會依你的身體狀況和目標安排，不用跟著別人的進度走。</p>
-      </div>
-
-    </div>
-    <div class="sweep reveal" id="sweep">
-      <div class="sweep-track" id="sweepTrack" aria-roledescription="carousel" aria-label="三大課程">
-        <div class="slide" aria-roledescription="slide" aria-label="1 / 3">
-          <div class="arch"><img src="/images/home/course-pilates.webp" data-fallback="/images/lp-home-yoga/card-pilates.webp" alt="老師在客廳一對一調整學員的皮拉提斯動作" width="1024" height="1024" loading="lazy" onerror="imgFallback(this)"></div>
-          <div class="body">
-            <span class="tag">PILATES</span>
-            <h3>到府皮拉提斯</h3>
-            <p class="line">核心，要練對才有感</p>
-            <p class="desc">墊上加彈力圈、小球等輕量輔具，老師即時調整骨盆和呼吸。適合坐久了想改善體態、產後想找回核心的你。</p>
-            <a class="btn" href="/home-pilates" data-course="pilates" data-pos="courses">了解到府皮拉提斯 →</a>
-          </div>
-        </div>
-        <div class="slide" aria-roledescription="slide" aria-label="2 / 3">
-          <div class="arch"><img src="/images/home/course-yoga.webp" data-fallback="/images/lp-home-yoga/card-yoga.webp" alt="老師在客廳一對一帶學員練瑜伽" width="1024" height="1024" loading="lazy" onerror="imgFallback(this)"></div>
-          <div class="body">
-            <span class="tag">YOGA</span>
-            <h3>到府瑜伽</h3>
-            <p class="line">把一小時，留給呼吸</p>
-            <p class="desc">基礎、流動（Vinyasa）、陰瑜伽、阿斯坦加四種流派，依你的程度安排。適合想放鬆紓壓、久坐肩頸緊繃，或第一次接觸瑜伽的你。</p>
-            <a class="btn" href="/home-yoga" data-course="yoga" data-pos="courses">了解到府瑜伽 →</a>
-          </div>
-        </div>
-        <div class="slide" aria-roledescription="slide" aria-label="3 / 3">
-          <div class="arch"><img src="/images/home/course-resistance.webp" data-fallback="/images/lp-home-yoga/card-strength.webp" alt="老師在客廳一對一帶學員做徒手深蹲" width="1024" height="1024" loading="lazy" onerror="imgFallback(this)"></div>
-          <div class="body">
-            <span class="tag">RESISTANCE</span>
-            <h3>到府阻力訓練</h3>
-            <p class="line">不會練壯，是練出線條</p>
-            <p class="desc">從徒手和自身體重開始，練出緊實線條和體力，不用先買器材。適合想要線條、又對健身房卻步的你。</p>
-            <a class="btn" href="/home-resistance" data-course="resistance" data-pos="courses">了解到府阻力訓練 →</a>
-          </div>
-        </div>
-      </div>
-      <div class="sweep-nav">
-        <button type="button" class="sweep-arrow" id="sweepPrev" aria-label="上一個課程">←</button>
-        <div class="sweep-dots" id="sweepDots">
-          <button type="button" aria-label="到府皮拉提斯" aria-current="false"></button>
-          <button type="button" aria-label="到府瑜伽" aria-current="true"></button>
-          <button type="button" aria-label="到府阻力訓練" aria-current="false"></button>
-        </div>
-        <button type="button" class="sweep-arrow" id="sweepNext" aria-label="下一個課程">→</button>
-      </div>
-    </div>
+  <!-- 其他課程（三大課程已移到首屏輪播） -->
+  <section class="others-sec">
     <div class="wrap">
       <div class="others reveal">
         <h4>也可以約到家裡的課程</h4>
@@ -945,10 +891,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     } else { loadInstagramEmbed(); }
   })();
 
-  // 手機底部 CTA：滑過首屏入口卡後才出現
+  // 手機底部 CTA：滑過首屏 LINE 按鈕後才出現
   (function(){
     var bar = document.getElementById('stickyCta');
-    var anchor = document.querySelector('.pick');
+    var anchor = document.getElementById('heroCta');
     if(!bar || !anchor || !('IntersectionObserver' in window)) return;
     new IntersectionObserver(function(entries){
       entries.forEach(function(e){ bar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0); });
