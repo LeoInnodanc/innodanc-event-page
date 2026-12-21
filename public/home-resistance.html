@@ -228,7 +228,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* 桌機 Hero：照片只佔右側並向左淡出，避免人物被文字壓到 */
   @media (min-width:721px){
     .hero-media{left:auto;width:66%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28%);mask-image:linear-gradient(90deg,transparent 0,#000 28%);}
-    .hero-media img{object-position:center center;}
+    .hero-media img{object-position:82% center;} /* 人物在圖片右側，取景靠右讓老師完整入鏡 */
     .hero::after{background:linear-gradient(90deg,rgba(244,239,234,.94) 0%,rgba(244,239,234,.55) 32%,rgba(244,239,234,0) 46%);}
   }
   /* 三大課程（3 張卡）＋其他課程一行 */
