@@ -258,13 +258,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .sweep-arrow:hover{background:var(--sand);}
   @media (max-width:900px){ .sweep{--sw:min(64cqw,360px);} }
   @media (max-width:720px){ .sweep-arrow{display:none;} .sweep-bodies .body{padding-top:20px;} }
-  .others{text-align:center;}
-  .others h4{font-size:17px;letter-spacing:.14em;}
-  .others-list{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:18px;}
-  .others-list span{border:1px solid var(--line);background:var(--cream);border-radius:999px;padding:8px 18px;font-size:13.5px;color:var(--ink);letter-spacing:.06em;}
-  .others p{font-size:13.5px;color:var(--ink-soft);margin-top:14px;}
+  /* 其他課程長條 */
+  .others-bar{padding:0;background:var(--paper);border-bottom:1px solid var(--line);}
+  .others-bar .wrap{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 22px;padding-top:18px;padding-bottom:18px;font-size:14px;}
+  .ob-label{font-family:var(--serif);color:var(--ink);letter-spacing:.12em;}
+  .ob-list{display:flex;flex-wrap:wrap;gap:8px;}
+  .ob-list span{border:1px solid var(--line);background:var(--cream);border-radius:999px;padding:5px 14px;font-size:13px;color:var(--ink);letter-spacing:.06em;}
+  .ob-link{color:var(--clay-deep);border-bottom:1px solid rgba(160,99,79,.45);padding-bottom:1px;font-weight:400;font-size:13.5px;}
+  @media (max-width:720px){ .others-bar .wrap{gap:10px 12px;padding-top:16px;padding-bottom:16px;} .ob-label{width:100%;text-align:center;} .ob-list{justify-content:center;} }
 
   /* 幫我配 */
+  .match-sec{padding-top:80px;}
+  @media (max-width:720px){ .match-sec{padding-top:56px;} }
   .match-box{max-width:760px;margin:52px auto 0;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:40px 44px;}
   .q + .q{margin-top:30px;}
   .q-title{font-family:var(--serif);font-size:18px;letter-spacing:.08em;margin-bottom:14px;}
@@ -490,19 +495,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </section>
 
-  <!-- 其他課程（三大課程已移到首屏輪播） -->
-  <section class="others-sec">
+  <!-- 其他課程：緊接首屏的長條訊息 -->
+  <section class="others-bar">
     <div class="wrap">
-      <div class="others reveal">
-        <h4>也可以約到家裡的課程</h4>
-        <div class="others-list"><span>芭蕾與中國舞</span><span>流行舞蹈</span><span>ZUMBA 有氧</span></div>
-        <p>想上這些課程，加入官方 LINE 告訴我們，一樣幫你安排老師。</p>
-      </div>
+      <span class="ob-label">也可以約到家裡</span>
+      <span class="ob-list"><span>芭蕾與中國舞</span><span>流行舞蹈</span><span>ZUMBA 有氧</span></span>
+      <a class="ob-link" href="https://lin.ee/4qjc8dP" target="_blank" rel="noopener" data-cta="others">LINE 告訴我們就能安排 →</a>
     </div>
   </section>
 
   <!-- 幫我選課：兩題 → 推薦類別 → 引導加 LINE -->
-  <section id="match">
+  <section id="match" class="match-sec">
     <div class="wrap">
       <div class="center reveal">
         <span class="eyebrow">FIND YOUR CLASS</span>
